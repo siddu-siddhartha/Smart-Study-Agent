@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Study Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <canvas id="neural-bg" aria-hidden="true"></canvas>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="mouse-glow" aria-hidden="true"></div>
+
+    <main class="auth-split" aria-label="Smart Study Agent register">
+        <section class="left-ai" aria-hidden="false">
+            <div class="ai-hero">
+                <div class="ai-brand">
+                    <span class="brand-dot"></span>
+                    <span class="brand-name">Smart Study Agent</span>
+                </div>
+                <h2 class="ai-title">Launch your smarter study flow.</h2>
+                <p class="ai-subtitle">Create an account to harness adaptive summaries, instant quizzes, voice tutoring, and AI-powered revision paths.</p>
+
+                <div class="ai-illustration" aria-hidden="true">
+                    <div class="brain-glow">
+                        <div class="brain-core"></div>
+                        <div class="brain-lines"></div>
+                    </div>
+                    <div class="orbit-cards">
+                        <div class="holo-card c1">
+                            <div class="holo-top">
+                                <span class="badge">Smart Score</span>
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="holo-value">92%</div>
+                            <div class="holo-progress"><div class="bar"><span class="w-92"></span></div></div>
+                        </div>
+                        <div class="holo-card c2">
+                            <div class="holo-top">
+                                <span class="badge">Tutor</span>
+                                <span class="pulse-dot"></span>
+                            </div>
+                            <div class="holo-value small">Active</div>
+                            <div class="holo-meta">Instant guidance</div>
+                        </div>
+                        <div class="holo-card c3">
+                            <div class="holo-top">
+                                <span class="badge">Materials</span>
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                            <div class="holo-value">5000+</div>
+                            <div class="holo-meta">Curated library</div>
+                        </div>
+                        <div class="holo-card c4">
+                            <div class="holo-top">
+                                <span class="badge">Path</span>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div class="holo-value small">Adaptive</div>
+                            <div class="holo-meta">Next-step planning</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-metrics">
+                    <div class="metric">
+                        <div class="metric-label">Focus Score</div>
+                        <div class="metric-value">87</div>
+                        <div class="metric-bar"><span class="w-87"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Retention Boost</div>
+                        <div class="metric-value">+21%</div>
+                        <div class="metric-ring p-78"></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Neural Uptime</div>
+                        <div class="metric-value">99.2%</div>
+                        <div class="metric-spark"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="right-login">
+            <div class="login-card" id="register-card">
+                <div class="login-top">
+                    <div class="brand-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <div class="brand-title">Create your access key</div>
+                        <div class="brand-welcome">Secure your AI study companion with a new account.</div>
+                    </div>
+                </div>
+
+                <form id="register-form" class="login-form" autocomplete="on">
+                    <label class="field">
+                        <span class="label-text">Username</span>
+                        <input type="text" id="username" name="username" placeholder="Create a username" required />
+                    </label>
+
+                    <label class="field">
+                        <span class="label-text">Email</span>
+                        <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+                    </label>
+
+                    <label class="field">
+                        <span class="label-text">Password</span>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required />
+                    </label>
+
+                    <button type="submit" class="primary-btn">
+                        <span class="btn-glow" aria-hidden="true"></span>
+                        Create Account
+                    </button>
+
+                    <div class="bottom-row">
+                        <span class="muted">Already registered?</span>
+                        <a class="link" href="{{ url_for('login') }}">Sign in</a>
+                    </div>
+                </form>
+
+                <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+                <div id="success-message" class="alert alert-info d-none" role="status"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const glow = document.querySelector('.mouse-glow');
+            const card = document.getElementById('register-card');
+            let raf = 0;
+            let x = 0, y = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                x = e.clientX;
+                y = e.clientY;
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    if (glow) glow.style.transform = `translate(${x}px, ${y}px)`;
+                    if (card) {
+                        const rect = card.getBoundingClientRect();
+                        const px = (x - rect.left) / rect.width;
+                        const py = (y - rect.top) / rect.height;
+                        const rx = (0.5 - py) * 8;
+                        const ry = (px - 0.5) * 10;
+                        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+                    }
+                });
+            });
+
+            window.addEventListener('mouseleave', () => {
+                if (card) card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        })();
+
+        (function () {
+            const canvas = document.getElementById('neural-bg');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const nodes = [];
+            const nodeCount = 42;
+
+            function resize() {
+                w = canvas.clientWidth = window.innerWidth;
+                h = canvas.clientHeight = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                nodes.length = 0;
+                for (let i = 0; i < nodeCount; i++) {
+                    nodes.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        r: 1 + Math.random() * 2.2,
+                    });
+                }
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                for (const n of nodes) {
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < -40) n.x = w + 40;
+                    if (n.x > w + 40) n.x = -40;
+                    if (n.y < -40) n.y = h + 40;
+                    if (n.y > h + 40) n.y = -40;
+                }
+
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const a = nodes[i];
+                        const b = nodes[j];
+                        const dx = a.x - b.x;
+                        const dy = a.y - b.y;
+                        const dist = Math.hypot(dx, dy);
+                        const maxDist = 160;
+                        if (dist < maxDist) {
+                            const t = 1 - dist / maxDist;
+                            ctx.strokeStyle = `rgba(96,165,250,${0.10 * t})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (const n of nodes) {
+                    ctx.fillStyle = 'rgba(99, 195, 255, 0.75)';
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        })();
+
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+            const successDiv = document.getElementById('success-message');
+
+            errorDiv.classList.add('d-none');
+            successDiv.classList.add('d-none');
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    successDiv.textContent = 'Account created! Redirecting to login...';
+                    successDiv.classList.remove('d-none');
+                    setTimeout(() => window.location.href = '{{ url_for("login") }}', 1800);
+                } else {
+                    errorDiv.textContent = data.error || 'Registration failed. Please try again.';
+                    errorDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                errorDiv.classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>
